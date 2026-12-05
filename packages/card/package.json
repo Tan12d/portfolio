@@ -1,0 +1,14 @@
+{
+  "name": "tanmoy-das",
+  "version": "1.2.0",
+  "description": "Tanmoy Das, full stack developer, as a business card in your terminal. Run: npx tanmoy-das",
+  "type": "module",
+  "bin": { "tanmoy-das": "cli.mjs" },
+  "exports": "./card.mjs",
+  "files": ["cli.mjs", "card.mjs", "portrait.mjs", "README.md"],
+  "engines": { "node": ">=18" },
+  "keywords": ["card", "business-card", "npx", "cli", "tanmoy-das"],
+  "author": "Tanmoy Das (https://tanmoydas.runs-on.dev)",
+  "homepage": "https://tanmoydas.runs-on.dev",
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+# Keep the build context small and secret-free.
+node_modules
+.next
+.git
+.github
+.husky
+.vercel
+.claude
+graphify-out
+playwright-report
+test-results
+coverage
+*.log
+.welcomed
+.DS_Store
+
+# Secrets: never sent to the Docker build (pass them at runtime instead).
+.env
+.env.*
+!.env.example
+
+# Not needed to build the site.
+docs
+packages
+README*.md
+Dockerfile
+compose.yaml
+.dockerignore

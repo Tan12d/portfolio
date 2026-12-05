@@ -1,0 +1,53 @@
+node_modules
+.next
+next-env.d.ts
+# Env files hold secrets; only the template is shared
+.env*
+!.env.example
+graphify-out/
+
+# Playwright MCP screenshots and logs
+.playwright-mcp/
+
+# Build artifacts and crash dumps
+*.tsbuildinfo
+*.stackdump
+
+# Playwright test output
+/test-results/
+/playwright-report/
+
+# first-run welcome marker (scripts/welcome.mjs)
+.welcomed
+
+# Lighthouse Report
+*.report.html
+
+# Personal photo originals (may contain GPS data); the site uses cleaned copies in public/photos
+content/photos/*
+!content/photos/README.md
+Portfolio-*
+
+# Certificate originals (one holds a registration number); the site uses chosen copies in public/developer/certificates
+content/certificates/
+
+# Launch-video renders (/brag, bang-motion), large and regenerable
+brag-*
+motion-output-*
+
+# Keys, certificates and logs
+*.pem
+*.key
+npm-debug.log*
+yarn-error.log*
+
+# Local tool and OS files
+.claude/settings.local.json
+.vercel
+.DS_Store
+Thumbs.db
+coverage/
+
+
+# Unused 141 MB room model; over GitHub's 100 MB file limit
+public/models/Room5.glb

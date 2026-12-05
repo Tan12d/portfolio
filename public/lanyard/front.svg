@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <rect width="600" height="900" fill="#0d0d0f"/>
+  <rect x="0" y="0" width="600" height="14" fill="#5547eb"/>
+  <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" fill="#fff">
+    <text x="60" y="190" font-size="30" fill="#9b9b9b" letter-spacing="6">PORTFOLIO · 2026</text>
+    <circle cx="300" cy="400" r="120" fill="#181818" stroke="#272727" stroke-width="4"/>
+    <text x="300" y="430" font-size="96" font-weight="600" text-anchor="middle">TD</text>
+    <text x="60" y="640" font-size="64" font-weight="600">Tanmoy Das</text>
+    <text x="60" y="700" font-size="32" fill="#9b9b9b">Full stack developer</text>
+    <text x="60" y="745" font-size="32" fill="#9b9b9b">Jamshedpur, India</text>
+    <rect x="60" y="800" width="180" height="8" rx="4" fill="#5547eb"/>
+  </g>
+</svg>

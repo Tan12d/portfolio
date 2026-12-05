@@ -1,0 +1,201 @@
+[
+  {
+    "caption": "Me in GDG DevFest 2026",
+    "images": [
+      {
+        "src": "/photos/01-devfest.webp",
+        "width": 675,
+        "height": 1200,
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "caption": "The Devfest banner",
+    "images": [
+      {
+        "src": "/photos/02-devfest-banner.webp",
+        "width": 676,
+        "height": 1200,
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "caption": "Tour",
+    "images": [
+      {
+        "src": "/photos/03-Tour--03-Victoria-Memorial.webp",
+        "width": 450,
+        "height": 1000,
+        "caption": "Kolkata Tour"
+      },
+      {
+        "src": "/photos/03-Tour--04-Kumbalgarh.webp",
+        "width": 1000,
+        "height": 450,
+        "caption": "Kumbalgarh Tour"
+      },
+      {
+        "src": "/photos/03-Tour--06-Gateway-of-India.webp",
+        "width": 1000,
+        "height": 450,
+        "caption": "Mumbai Tour"
+      },
+      {
+        "src": "/photos/03-Tour--07-Palladium-Mall.webp",
+        "width": 450,
+        "height": 1000,
+        "caption": "Gujarat Tour"
+      }
+    ]
+  },
+  {
+    "caption": "My Turtle Designs",
+    "images": [
+      {
+        "src": "/photos/04-Turtle-Designs--Screenshot-2023-07-20-010004.webp",
+        "width": 956,
+        "height": 853,
+        "caption": ""
+      },
+      {
+        "src": "/photos/04-Turtle-Designs--Screenshot-2023-07-20-010226.webp",
+        "width": 951,
+        "height": 847,
+        "caption": ""
+      },
+      {
+        "src": "/photos/04-Turtle-Designs--Screenshot-2023-07-20-010638.webp",
+        "width": 955,
+        "height": 851,
+        "caption": ""
+      },
+      {
+        "src": "/photos/04-Turtle-Designs--Screenshot-2023-07-20-011132.webp",
+        "width": 957,
+        "height": 850,
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "caption": "My Art Journey",
+    "images": [
+      {
+        "src": "/photos/05-Art-Work--f36410880.webp",
+        "width": 750,
+        "height": 1000,
+        "caption": ""
+      },
+      {
+        "src": "/photos/05-Art-Work--f36419584.webp",
+        "width": 709,
+        "height": 1000,
+        "caption": ""
+      },
+      {
+        "src": "/photos/05-Art-Work--f36937984.webp",
+        "width": 800,
+        "height": 1000,
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "caption": "My Canva Designs",
+    "images": [
+      {
+        "src": "/photos/06-Canva-Designs--Screenshot-2023-07-19-205240.webp",
+        "width": 507,
+        "height": 506,
+        "caption": ""
+      },
+      {
+        "src": "/photos/06-Canva-Designs--Screenshot-2023-07-19-205300.webp",
+        "width": 504,
+        "height": 508,
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "caption": "My Figma Designs",
+    "images": [
+      {
+        "src": "/photos/07-Figma-Designs--Screenshot-2026-12-01-124848.webp",
+        "width": 728,
+        "height": 793,
+        "caption": ""
+      },
+      {
+        "src": "/photos/07-Figma-Designs--Tkinter.webp",
+        "width": 947,
+        "height": 597,
+        "caption": ""
+      },
+      {
+        "src": "/photos/07-Figma-Designs--Untitled.webp",
+        "width": 374,
+        "height": 701,
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "caption": "My Spline Designs",
+    "images": [
+      {
+        "src": "/photos/08-Spline-Designs--Screenshot-2025-05-07-103545.webp",
+        "width": 1000,
+        "height": 517,
+        "caption": ""
+      },
+      {
+        "src": "/photos/08-Spline-Designs--Screenshot-2026-12-01-120425.webp",
+        "width": 624,
+        "height": 464,
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "caption": "Arcade Tour",
+    "images": [
+      {
+        "src": "/photos/09-Arcade--IMG_20211212_160024.webp",
+        "width": 1000,
+        "height": 750,
+        "caption": ""
+      },
+      {
+        "src": "/photos/09-Arcade--IMG_20211212_160035.webp",
+        "width": 1000,
+        "height": 751,
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "caption": "My Bento Portfolio",
+    "images": [
+      {
+        "src": "/photos/10-Bento.webp",
+        "width": 561,
+        "height": 846,
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "caption": "Graduation Ceremony - Me as a School Pupil Leader",
+    "images": [
+      {
+        "src": "/photos/11-School-Graduation.webp",
+        "width": 720,
+        "height": 541,
+        "caption": ""
+      }
+    ]
+  }
+]
