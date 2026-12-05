@@ -132,7 +132,7 @@ export default function HomeView({ lang }: { lang: Lang }) {
                   <div className="pj-bar"><i /><i /><i /><span className="pj-url">{host}</span></div>
                   {p.image ? (
                     // next/image serves a resized copy (the originals are up to 1888px wide)
-                    <Image src={p.image.src} alt="" width={p.image.width} height={p.image.height} sizes="(min-width: 768px) 50vw, 100vw" />
+                    <Image src={p.image.src} alt={items[p.title]?.alt ?? p.image.alt} width={p.image.width} height={p.image.height} sizes="(min-width: 768px) 50vw, 100vw" />
                   ) : (
                     <div className="pj-poster"><span className="pj-poster-kicker">{p.tags.join(" · ")}</span><span className="pj-poster-word">{p.title}</span></div>
                   )}
