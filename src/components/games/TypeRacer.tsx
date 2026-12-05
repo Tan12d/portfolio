@@ -106,6 +106,7 @@ export default function TypeRacer() {
       </div>
 
       {/* Text + invisible input */}
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- mouse shortcut to focus the input; keyboard users tab to it */}
       <div className="arc-screen relative mt-4" onClick={() => input.current?.focus()}>
         <p className="font-mono text-lg leading-[1.9] sm:text-xl" aria-hidden>
           {target.split("").map((ch, i) => {
@@ -133,6 +134,7 @@ export default function TypeRacer() {
             <ArcadePixel text={`${wpm} WPM`} animate="type" speed={2} palette={["transparent", accent]} pixelSize={6} gap={1} glow crt />
             <p className="font-mono text-sm tracking-[0.3em] text-white">{rank}</p>
             <p className="font-mono text-xs text-white/55">{acc}% accuracy · {elapsed.toFixed(1)}s{wpm >= best && wpm > 0 ? " · NEW BEST!" : ""}</p>
+            {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the input just got disabled; keep focus instead of dropping it to <body> */}
             <button type="button" className="btn button-sm mt-1" onClick={() => reset()} autoFocus>Play again</button>
           </div>
         )}

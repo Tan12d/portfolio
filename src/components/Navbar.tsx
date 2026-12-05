@@ -93,6 +93,7 @@ export default function Navbar() {
           <span className="hidden sm:inline">{site.name}</span>
         </Link>
         <Menu setActive={setActive} className="hidden md:flex">
+          {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- only catches clicks bubbling from real links, which Enter fires too */}
           <div ref={rowRef} className="relative" onMouseOver={hoverMenu} onFocus={hoverMenu}
             // Close the dropdown once a link in it is picked; otherwise it stays open over the new page.
             onClick={(e) => { if ((e.target as Element).closest("a")) setActive(null); }}>

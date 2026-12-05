@@ -10,7 +10,7 @@
     "prebuild": "node scripts/check-translations.mjs",
     "build": "next build",
     "start": "next start --hostname 0.0.0.0",
-    "typecheck": "tsc --noEmit -p .",
+    "typecheck": "next typegen && tsc --noEmit -p .",
     "prepare": "husky",
     "check:links": "node scripts/check-links.mjs",
     "check:i18n": "node scripts/check-translations.mjs",
