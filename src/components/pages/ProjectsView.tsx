@@ -16,6 +16,12 @@ import { pages } from "@/i18n/pages";
 const TINTS = ["hsl(var(--accent))", "var(--neon-pink)", "var(--neon-blue)"];
 const isRepo = (u: string) => /^https:\/\/github\.com\//.test(u);
 
+// Hover preview uses the project's own screenshot: Microlink's free screenshots run out (HTTP 429) and showed a broken image.
+function ProjectLink({ url, img, className, children }: { url: string; img?: string; className: string; children: React.ReactNode }) {
+  if (img) return <LinkPreview url={url} isStatic imageSrc={img} className={className}>{children}</LinkPreview>;
+  return <a href={url} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>;
+}
+
 /** The Projects page, in any language (src/app/projects/page.tsx and src/app/[lang]/projects/page.tsx). */
 export default function ProjectsView({ lang }: { lang: Lang }) {
   const t = pages[lang].projects;
@@ -56,16 +62,16 @@ export default function ProjectsView({ lang }: { lang: Lang }) {
 
                   <div className="pj-actions">
                     {url ? (
-                      <LinkPreview url={url} className="pj-btn pj-btn-main">
+                      <ProjectLink url={url} img={p.image?.src} className="pj-btn pj-btn-main">
                         {p.live || !isRepo(url) ? t.visit : t.github} <ArrowUpRight />
-                      </LinkPreview>
+                      </ProjectLink>
                     ) : (
                       <span className="pj-private">{t.private}</span>
                     )}
                     {p.repo && p.repo !== url && (
-                      <LinkPreview url={p.repo} className="pj-btn pj-btn-ghost">
+                      <ProjectLink url={p.repo} img={p.repoImage} className="pj-btn pj-btn-ghost">
                         <SiGithub aria-hidden /> {t.source}
-                      </LinkPreview>
+                      </ProjectLink>
                     )}
                   </div>
                 </div>

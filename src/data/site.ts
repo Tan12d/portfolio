@@ -61,6 +61,8 @@ export type Project = {
   href: string;
   /** Source repository URL (github.com/owner/repo) - marks the project as SoftwareSourceCode. */
   repo?: string;
+  /** Screenshot of the repo page in public/projects/, shown when hovering the Source button. */
+  repoImage?: string;
   /** Live URL, if different from href. */
   live?: string;
   /** Year shipped, e.g. "2026". */
@@ -76,7 +78,17 @@ export type Project = {
 // Projects, from public/resume.pdf (keep the two in sync). Entries containing a {{placeholder}}
 // are never published in structured data, the sitemap or /llms.txt.
 export const projects: Project[] = [
-  { title: "Portfolio", desc: "This site. A lean Next.js app with a chatbot, live coding stats and a guestbook, shipping very little JavaScript.", tags: ["Next.js", "Tailwind CSS"], href: "https://github.com/Tan12d" },
+  { title: "Portfolio", desc: "This site. A lean Next.js app with a chatbot, live coding stats and a guestbook, shipping very little JavaScript.", tags: ["Next.js", "Tailwind CSS"],
+    href: "https://tanmoydas.runs-on.dev",
+    repo: "https://github.com/Tan12d/portfolio",
+    repoImage: "/projects/repo-portfolio.webp",
+    image: {
+      src: "/projects/portfolio.webp",
+      alt: "Portfolio homepage: the headline “I build fast, focused web apps from first idea to production” beside a terminal spinning an ASCII donut",
+      width: 1440,
+      height: 900,
+    },
+  },
   {
     title: "GST Invoicing & Billing App",
     desc: "A production billing app built at Techrays Labs. Laravel services run the billing workflows and calculate GST automatically, behind a React and Next.js frontend with 20+ features wired to REST APIs.",
@@ -111,6 +123,7 @@ export const projects: Project[] = [
     tags: ["Python", "scikit-learn", "Streamlit", "Tableau"],
     href: "https://heartdiseasepredictionusingmachinelearning-3pp6uamqpardfku4zfk.streamlit.app/",
     repo: "https://github.com/Tan12d/Heart_Disease_Prediction_using_Machine_Learning",
+    repoImage: "/projects/repo-heart-disease.webp",
     year: "2024",
     image: {
       src: "/projects/heart-disease-dashboard.webp",

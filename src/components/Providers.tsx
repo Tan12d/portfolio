@@ -1,5 +1,5 @@
 "use client";
-import { ThemeProvider, useTheme } from "next-themes";
+import { ThemeProvider } from "next-themes";
 import { Toaster } from "sileo";
 import { useEffect } from "react";
 
@@ -24,10 +24,11 @@ function Accent() {
   return null;
 }
 
-// Sileo toasts, below the navbar; its theme follows the site's light/dark toggle.
+// Sileo toasts, below the navbar: always black with white text, gone after 3 s (Sileo's default is 6 s).
+// Sileo's "light" theme is its dark pill; the title is forced white over its green/red state colour.
+const TOAST = { fill: "#000", duration: 3000, styles: { title: "text-white!", description: "text-white!" } };
 function Toasts() {
-  const { resolvedTheme } = useTheme();
-  return <Toaster position="top-center" offset={{ top: 88 }} theme={resolvedTheme === "light" ? "light" : "dark"} />;
+  return <Toaster position="top-center" offset={{ top: 88 }} theme="light" options={TOAST} />;
 }
 
 export default function Providers({ children }: { children: React.ReactNode }) {

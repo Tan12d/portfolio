@@ -66,7 +66,8 @@ export default function LetterPile({ entries }: { entries: Entry[] }) {
   }, [keyed]);
 
   const byKey = useMemo(() => new Map(keyed.map((k) => [k.key, k.e])), [keyed]);
-  const pile = order.slice(0, SHOWN).reverse(); // drawn bottom first, so the top card paints last
+  // skip keys the effect hasn't caught up with yet: a new entry shifts every index-based key for one render
+  const pile = order.filter((k) => byKey.has(k)).slice(0, SHOWN).reverse(); // drawn bottom first, so the top card paints last
   const current = open ? byKey.get(open) : null;
 
   const reveal = (key: string, el: HTMLElement) => {

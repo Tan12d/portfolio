@@ -1207,7 +1207,8 @@ html:not([data-smooth-cursor]) .kc:hover .kc-tip, .kc:focus-visible .kc-tip { op
 @media (prefers-reduced-motion: reduce) { .gb-input, .gb-sign { transition: none; } }
 
 /* ══ Guestbook messages: a pile of airmail envelopes (LetterPile.tsx) ══ */
-.lp-pile { position: relative; height: 460px; }
+/* isolate: the envelopes' z-index (up to 60 on hover) stays inside the pile, under the fixed navbar */
+.lp-pile { position: relative; height: 460px; isolation: isolate; }
 .lp-env {
   position: absolute; left: calc(50% - 140px); top: calc(50% - 90px); width: 280px; height: 180px;
   padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; container-type: inline-size;
