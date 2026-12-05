@@ -112,7 +112,7 @@ export const ru: Pages = {
     galleryTitle: "Галерея",
     galleryDesc: "Все двенадцать работ",
     items: {
-      "Portfolio": { desc: "Этот сайт. Лёгкое приложение на Next.js с чат-ботом, живой статистикой кодинга и гостевой книгой, которое загружает совсем немного JavaScript." },
+      "Portfolio": { desc: "Этот сайт. Лёгкое приложение на Next.js с чат-ботом, живой статистикой кодинга и гостевой книгой, которое загружает совсем немного JavaScript.", alt: "Главная страница портфолио: заголовок «I build fast, focused web apps from first idea to production» рядом с терминалом, где вращается ASCII-пончик" },
       "GST Invoicing & Billing App": {
         desc: "Боевое приложение для выставления счетов, созданное в Techrays Labs. Сервисы на Laravel ведут процессы биллинга и автоматически рассчитывают GST, а фронтенд на React и Next.js содержит более 20 функций, подключённых к REST API.",
         role: "Бэкенд-сервисы на Laravel и фронтенд на React / Next.js, в Techrays Labs",

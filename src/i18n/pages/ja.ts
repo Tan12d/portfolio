@@ -112,7 +112,7 @@ export const ja: Pages = {
     galleryTitle: "ギャラリー",
     galleryDesc: "12 点すべてを見る",
     items: {
-      "Portfolio": { desc: "このサイトです。チャットボット、ライブのコーディング統計、ゲストブックを備え、JavaScript をごくわずかしか送らない軽量な Next.js アプリ。" },
+      "Portfolio": { desc: "このサイトです。チャットボット、ライブのコーディング統計、ゲストブックを備え、JavaScript をごくわずかしか送らない軽量な Next.js アプリ。", alt: "ポートフォリオのトップページ：見出し「I build fast, focused web apps from first idea to production」と、ASCII のドーナツが回るターミナル" },
       "GST Invoicing & Billing App": {
         desc: "Techrays Labs で開発した本番運用の請求アプリ。Laravel のサービスが請求フローを処理して GST を自動計算し、その前面に REST API とつながる 20 以上の機能を持つ React と Next.js のフロントエンドがあります。",
         role: "Techrays Labs にて、Laravel のバックエンドサービスと React / Next.js のフロントエンドを担当",

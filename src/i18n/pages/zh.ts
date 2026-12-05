@@ -112,7 +112,7 @@ export const zh: Pages = {
     galleryTitle: "画廊",
     galleryDesc: "查看全部十二幅作品",
     items: {
-      "Portfolio": { desc: "就是这个网站。一个轻量的 Next.js 应用，带有聊天机器人、实时编程统计和留言簿，只加载很少的 JavaScript。" },
+      "Portfolio": { desc: "就是这个网站。一个轻量的 Next.js 应用，带有聊天机器人、实时编程统计和留言簿，只加载很少的 JavaScript。", alt: "作品集首页：标题“I build fast, focused web apps from first idea to production”，旁边的终端里旋转着一个 ASCII 甜甜圈" },
       "GST Invoicing & Billing App": {
         desc: "在 Techrays Labs 开发的生产环境计费应用。Laravel 服务负责计费流程并自动计算 GST，前端使用 React 和 Next.js，有 20 多个连接 REST API 的功能。",
         role: "在 Techrays Labs 负责 Laravel 后端服务和 React / Next.js 前端",

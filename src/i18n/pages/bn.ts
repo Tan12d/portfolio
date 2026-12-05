@@ -112,7 +112,7 @@ export const bn: Pages = {
     galleryTitle: "গ্যালারি",
     galleryDesc: "বারোটা কাজই দেখুন",
     items: {
-      "Portfolio": { desc: "এই সাইটটাই। একটা হালকা Next.js অ্যাপ, যাতে চ্যাটবট, লাইভ কোডিং পরিসংখ্যান আর গেস্টবুক আছে, আর খুব কম JavaScript পাঠায়।" },
+      "Portfolio": { desc: "এই সাইটটাই। একটা হালকা Next.js অ্যাপ, যাতে চ্যাটবট, লাইভ কোডিং পরিসংখ্যান আর গেস্টবুক আছে, আর খুব কম JavaScript পাঠায়।", alt: "পোর্টফোলিওর হোমপেজ: “I build fast, focused web apps from first idea to production” শিরোনাম, পাশে একটা টার্মিনালে ঘুরছে ASCII ডোনাট" },
       "GST Invoicing & Billing App": {
         desc: "Techrays Labs-এ তৈরি একটা প্রোডাকশন বিলিং অ্যাপ। Laravel পরিষেবা বিলিং ওয়ার্কফ্লো চালায় আর GST নিজে থেকে হিসাব করে, সামনে React আর Next.js-এর ফ্রন্টএন্ড, যাতে REST API-তে যুক্ত 20+ ফিচার।",
         role: "Techrays Labs-এ Laravel-এর ব্যাকএন্ড পরিষেবা আর React / Next.js ফ্রন্টএন্ড",

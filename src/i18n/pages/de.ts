@@ -112,7 +112,7 @@ export const de: Pages = {
     galleryTitle: "Galerie",
     galleryDesc: "Alle zwölf Werke ansehen",
     items: {
-      "Portfolio": { desc: "Diese Website. Eine schlanke Next.js-App mit Chatbot, Live-Coding-Statistiken und Gästebuch, die nur sehr wenig JavaScript ausliefert." },
+      "Portfolio": { desc: "Diese Website. Eine schlanke Next.js-App mit Chatbot, Live-Coding-Statistiken und Gästebuch, die nur sehr wenig JavaScript ausliefert.", alt: "Startseite des Portfolios: die Überschrift „I build fast, focused web apps from first idea to production“ neben einem Terminal mit rotierendem ASCII-Donut" },
       "GST Invoicing & Billing App": {
         desc: "Eine produktive Abrechnungs-App, gebaut bei Techrays Labs. Laravel-Dienste steuern die Abrechnungsabläufe und berechnen die GST automatisch, dahinter ein React- und Next.js-Frontend mit über 20 Funktionen, angebunden an REST-APIs.",
         role: "Backend-Dienste in Laravel und das React-/Next.js-Frontend, bei Techrays Labs",

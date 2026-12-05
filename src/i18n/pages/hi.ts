@@ -112,7 +112,7 @@ export const hi: Pages = {
     galleryTitle: "गैलरी",
     galleryDesc: "सभी बारह कृतियाँ देखें",
     items: {
-      "Portfolio": { desc: "यही साइट। एक हल्का Next.js ऐप, जिसमें चैटबॉट, लाइव कोडिंग आँकड़े और गेस्टबुक है, और बहुत कम JavaScript भेजता है।" },
+      "Portfolio": { desc: "यही साइट। एक हल्का Next.js ऐप, जिसमें चैटबॉट, लाइव कोडिंग आँकड़े और गेस्टबुक है, और बहुत कम JavaScript भेजता है।", alt: "पोर्टफोलियो का होमपेज: “I build fast, focused web apps from first idea to production” शीर्षक, बगल में ASCII डोनट घुमाता टर्मिनल" },
       "GST Invoicing & Billing App": {
         desc: "Techrays Labs में बना एक प्रोडक्शन बिलिंग ऐप। Laravel सेवाएँ बिलिंग वर्कफ़्लो चलाती हैं और GST अपने आप गिनती हैं, और उनके आगे React और Next.js का फ़्रंटएंड है जिसमें REST API से जुड़े 20+ फ़ीचर हैं।",
         role: "Techrays Labs में Laravel की बैकएंड सेवाएँ और React / Next.js फ़्रंटएंड",
