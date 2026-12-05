@@ -36,7 +36,7 @@
     "@tabler/icons-react": "^3.51.0",
     "@tgwf/co2": "^0.19.0",
     "@tsparticles/engine": "^3.9.1",
-    "@tsparticles/react": "^3.0.0",
+    "@tsparticles/react": "^4.6.0",
     "@tsparticles/slim": "^3.9.1",
     "annyang": "^3.1.1",
     "ascii-reveal": "^0.3.0",
