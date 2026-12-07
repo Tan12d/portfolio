@@ -114,16 +114,10 @@ export const fr: Pages = {
     items: {
       "Portfolio": { desc: "Ce site. Une application Next.js légère avec un chatbot, des statistiques de code en direct et un livre d'or, qui envoie très peu de JavaScript.", alt: "Page d’accueil du portfolio : le titre « I build fast, focused web apps from first idea to production » à côté d’un terminal qui fait tourner un donut ASCII" },
       "GST Invoicing & Billing App": {
-        desc: "Une application de facturation en production, développée chez Techrays Labs. Des services Laravel gèrent les flux de facturation et calculent automatiquement la GST, derrière un frontend React et Next.js de plus de 20 fonctionnalités reliées à des API REST.",
-        role: "Services backend en Laravel et frontend React / Next.js, chez Techrays Labs",
+        desc: "Une application de facturation en production. Des services Laravel gèrent les flux de facturation et calculent automatiquement la GST, derrière un frontend React et Next.js de plus de 20 fonctionnalités reliées à des API REST.",
+        role: "Services backend en Laravel et frontend React / Next.js",
         challenge: "Garder une facturation complexe rapide : optimisation des requêtes MySQL et ajout d'un cache pour réduire les temps de réponse.",
-        alt: "Écran de connexion de Paisapravaah : un champ de numéro de mobile avec un bouton Send OTP, à côté d'une photo de deux personnes travaillant sur des factures",
-      },
-      "Janitorial Service Management Platform": {
-        desc: "Des responsables de sites répartis aux États-Unis l'utilisent pour créer, attribuer et suivre en temps réel les ordres de travail et les inspections, avec une vue mobile pour les équipes sur le terrain.",
-        role: "Plus de 15 API REST en PHP et PostgreSQL, et les tableaux de bord React",
-        challenge: "Planifier les inspections et attribuer les tâches sur de nombreux sites, avec des statuts mis à jour en direct et des filtres par site.",
-        alt: "Vue d'ensemble de la plateforme d'entretien : un tableau de bord des ordres de travail ouverts et terminés, un graphique et une liste de bureaux aux États-Unis, à côté d'un téléphone affichant la liste de tâches d'un agent",
+        alt: "Illustration Smart GST Invoicing : un tableau de bord de facturation avec les totaux des ventes et un graphique, à côté d'une facture conforme à la GST et d'une calculatrice",
       },
       "Heart Disease Prediction": {
         desc: "Une application Streamlit qui prédit les maladies cardiaques à partir des mesures cliniques d'un patient, grâce à un modèle scikit-learn entraîné sur 1 025 dossiers, accompagnée de tableaux de bord interactifs Tableau et Streamlit qui filtrent les données par âge, sexe et diagnostic.",

@@ -114,16 +114,10 @@ export const ja: Pages = {
     items: {
       "Portfolio": { desc: "このサイトです。チャットボット、ライブのコーディング統計、ゲストブックを備え、JavaScript をごくわずかしか送らない軽量な Next.js アプリ。", alt: "ポートフォリオのトップページ：見出し「I build fast, focused web apps from first idea to production」と、ASCII のドーナツが回るターミナル" },
       "GST Invoicing & Billing App": {
-        desc: "Techrays Labs で開発した本番運用の請求アプリ。Laravel のサービスが請求フローを処理して GST を自動計算し、その前面に REST API とつながる 20 以上の機能を持つ React と Next.js のフロントエンドがあります。",
-        role: "Techrays Labs にて、Laravel のバックエンドサービスと React / Next.js のフロントエンドを担当",
+        desc: "本番運用の請求アプリ。Laravel のサービスが請求フローを処理して GST を自動計算し、その前面に REST API とつながる 20 以上の機能を持つ React と Next.js のフロントエンドがあります。",
+        role: "Laravel のバックエンドサービスと React / Next.js のフロントエンドを担当",
         challenge: "複雑な請求処理を速く保つこと。MySQL のクエリを最適化し、キャッシュを加えて応答時間を短縮しました。",
-        alt: "Paisapravaah のサインイン画面：Send OTP ボタン付きの携帯番号入力欄と、請求書を扱う 2 人の写真",
-      },
-      "Janitorial Service Management Platform": {
-        desc: "米国の複数拠点の施設管理者が、作業指示や点検をリアルタイムで作成・割り当て・追跡するためのプラットフォーム。現場スタッフ向けのモバイル対応ビューもあります。",
-        role: "PHP と PostgreSQL で 15 以上の REST API と、React のダッシュボードを構築",
-        challenge: "多数の拠点にまたがる点検のスケジュールとタスクの割り当てを、ライブのステータス更新と拠点フィルター付きで実現すること。",
-        alt: "清掃管理プラットフォームの概要：未完了と完了の作業指示を示すダッシュボード、作業指示のグラフ、米国のオフィス一覧、横に現場スタッフのタスク一覧を表示したスマホ",
+        alt: "Smart GST Invoicing のイラスト：売上の合計とグラフを表示する請求ダッシュボードと、GST 準拠の税務請求書、電卓",
       },
       "Heart Disease Prediction": {
         desc: "患者の臨床データから心臓病を予測する Streamlit アプリ。1,025 件の患者記録で学習した scikit-learn モデルを使い、年齢・性別・診断でデータを絞り込めるインタラクティブな Tableau と Streamlit のダッシュボードも備えています。",

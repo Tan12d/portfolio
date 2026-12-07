@@ -114,16 +114,10 @@ export const zh: Pages = {
     items: {
       "Portfolio": { desc: "就是这个网站。一个轻量的 Next.js 应用，带有聊天机器人、实时编程统计和留言簿，只加载很少的 JavaScript。", alt: "作品集首页：标题“I build fast, focused web apps from first idea to production”，旁边的终端里旋转着一个 ASCII 甜甜圈" },
       "GST Invoicing & Billing App": {
-        desc: "在 Techrays Labs 开发的生产环境计费应用。Laravel 服务负责计费流程并自动计算 GST，前端使用 React 和 Next.js，有 20 多个连接 REST API 的功能。",
-        role: "在 Techrays Labs 负责 Laravel 后端服务和 React / Next.js 前端",
+        desc: "一个生产环境的计费应用。Laravel 服务负责计费流程并自动计算 GST，前端使用 React 和 Next.js，有 20 多个连接 REST API 的功能。",
+        role: "负责 Laravel 后端服务和 React / Next.js 前端",
         challenge: "让复杂的计费保持快速：优化 MySQL 查询并加入缓存以缩短响应时间。",
-        alt: "Paisapravaah 登录界面：带有 Send OTP 按钮的手机号输入框，旁边是两个人处理发票的照片",
-      },
-      "Janitorial Service Management Platform": {
-        desc: "美国多个地点的设施经理用它实时创建、分配和跟踪工单与巡检，并为现场人员提供适配手机的界面。",
-        role: "用 PHP 和 PostgreSQL 构建了 15 个以上的 REST API，以及 React 仪表板",
-        challenge: "在众多地点安排巡检和分配任务，并提供实时状态更新和地点筛选。",
-        alt: "保洁管理平台概览：显示未完成和已完成工单的仪表板、工单图表和美国办公地点列表，旁边的手机显示现场人员的任务列表",
+        alt: "Smart GST Invoicing 插图：带有销售总额和图表的计费仪表盘，旁边是一张符合 GST 的税务发票和一个计算器",
       },
       "Heart Disease Prediction": {
         desc: "一个 Streamlit 应用，使用在 1,025 份患者记录上训练的 scikit-learn 模型，根据患者的临床指标预测心脏病；另有交互式 Tableau 和 Streamlit 仪表板，可按年龄、性别和诊断筛选数据。",

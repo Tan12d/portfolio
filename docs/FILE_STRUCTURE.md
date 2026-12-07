@@ -131,8 +131,11 @@ portfolio/
 │   │   ├── tanmoy-favicon-frames.webp
 │   │   └── tanmoy-reactions.webp
 │   ├── projects/
-│   │   ├── gst-billing.webp
-│   │   └── janitorial-platform.webp
+│   │   ├── gst-invoicing.webp
+│   │   ├── heart-disease-dashboard.webp
+│   │   ├── portfolio.webp
+│   │   ├── repo-heart-disease.webp
+│   │   └── repo-portfolio.webp
 │   ├── 404.svg
 │   ├── humans.txt
 │   ├── mask.svg

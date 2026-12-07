@@ -114,16 +114,10 @@ export const de: Pages = {
     items: {
       "Portfolio": { desc: "Diese Website. Eine schlanke Next.js-App mit Chatbot, Live-Coding-Statistiken und Gästebuch, die nur sehr wenig JavaScript ausliefert.", alt: "Startseite des Portfolios: die Überschrift „I build fast, focused web apps from first idea to production“ neben einem Terminal mit rotierendem ASCII-Donut" },
       "GST Invoicing & Billing App": {
-        desc: "Eine produktive Abrechnungs-App, gebaut bei Techrays Labs. Laravel-Dienste steuern die Abrechnungsabläufe und berechnen die GST automatisch, dahinter ein React- und Next.js-Frontend mit über 20 Funktionen, angebunden an REST-APIs.",
-        role: "Backend-Dienste in Laravel und das React-/Next.js-Frontend, bei Techrays Labs",
+        desc: "Eine produktive Abrechnungs-App. Laravel-Dienste steuern die Abrechnungsabläufe und berechnen die GST automatisch, dahinter ein React- und Next.js-Frontend mit über 20 Funktionen, angebunden an REST-APIs.",
+        role: "Backend-Dienste in Laravel und das React-/Next.js-Frontend",
         challenge: "Komplexe Abrechnung schnell halten: MySQL-Abfragen optimiert und Caching ergänzt, um die Antwortzeiten zu senken.",
-        alt: "Anmeldebildschirm von Paisapravaah: ein Feld für die Handynummer mit einem Send-OTP-Button neben einem Foto von zwei Personen, die an Rechnungen arbeiten",
-      },
-      "Janitorial Service Management Platform": {
-        desc: "Facility-Manager an mehreren US-Standorten erstellen, vergeben und verfolgen damit Arbeitsaufträge und Inspektionen in Echtzeit, mit einer mobilen Ansicht für das Personal vor Ort.",
-        role: "Über 15 REST-APIs in PHP und PostgreSQL sowie die React-Dashboards gebaut",
-        challenge: "Inspektionen planen und Aufgaben über viele Standorte verteilen, mit Live-Statusupdates und Standortfiltern.",
-        alt: "Übersicht der Reinigungsplattform: ein Dashboard mit offenen und erledigten Arbeitsaufträgen, ein Diagramm und eine Liste von US-Bürostandorten, daneben ein Handy mit der Aufgabenliste einer Außendienstkraft",
+        alt: "Smart-GST-Invoicing-Grafik: ein Abrechnungs-Dashboard mit Umsatzzahlen und einem Diagramm neben einer GST-konformen Steuerrechnung und einem Taschenrechner",
       },
       "Heart Disease Prediction": {
         desc: "Eine Streamlit-App, die Herzerkrankungen anhand klinischer Messwerte eines Patienten vorhersagt, mit einem scikit-learn-Modell, trainiert auf 1.025 Patientendatensätzen, dazu interaktive Tableau- und Streamlit-Dashboards, die die Daten nach Alter, Geschlecht und Diagnose filtern.",

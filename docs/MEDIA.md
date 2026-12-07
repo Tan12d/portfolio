@@ -15,8 +15,7 @@ Everything in `public/` is served from the site root (e.g. `public/guestbook/pos
 | `public/lanyard/front.svg`, `back.svg` | SVG | 600×900 | <1 KB | 3D contact badge faces (front says "Jamshedpur, India") |
 | `public/404.svg` | SVG | 600×260 | 0.3 KB | Not-found illustration |
 | `public/mask.svg` | SVG | 100×100 | 0.1 KB | Mask shape |
-| `public/projects/gst-billing.webp` | WebP | 1888×907 | 146 KB | GST Invoicing & Billing App card (Paisapravaah sign-in screen) |
-| `public/projects/janitorial-platform.webp` | WebP | 1672×941 | 191 KB | Janitorial Service Management Platform card (dashboard and mobile overview) |
+| `public/projects/gst-invoicing.webp` | WebP | 1672×936 | 119 KB | GST Invoicing & Billing App card (Smart GST Invoicing artwork) |
 | `public/developer/*.png` | PNG | various (up to 3204×3312) | ~11.6 MB total | Coding profiles page: profile cards, LeetCode badges and award letters, GitHub recaps. Served resized as WebP/AVIF by `next/image`; add new files to `src/data/developer.ts` with their pixel size |
 | `public/uses/*.webp`, `public/uses/stickers/`, `public/uses/setup.jpg` | WebP, JPEG | stickers trimmed to ≤720px; setup 1600×1200 | ~0.7 MB stickers, 0.23 MB setup | Uses page. Drop a new `Company - Item.webp` in `public/uses/` and run `npm run uses:stickers`: it trims the transparent border into `stickers/` and rewrites `src/data/uses.json`. `Complete Setup.jpg` (3.7 MB original) is kept; the page serves `setup.jpg` |
 | `public/uses-software/*.png`, `public/uses-software/stickers/` | PNG originals, WebP stickers | stickers trimmed to ≤400px | 1.9 MB originals, 0.16 MB stickers | Uses page "software I use" sheet. Drop a `Name.png` in `public/uses-software/` and run `npm run uses:stickers`; it writes `stickers/` and `src/data/uses-software.json`. Odd spellings (Vscode, Github, Intellij Idea) are fixed in the script's `SOFTWARE_NAMES` |
