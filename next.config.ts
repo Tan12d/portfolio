@@ -60,6 +60,10 @@ const config: NextConfig = {
   },
   // Permanent (308) redirects for likely guesses and old-style feed URLs, so they never 404 or
   // split ranking signals. Trailing slashes are already redirected by Next.js.
+  // The Islet landing page is a static site in public/islet; serve its index at /islet.
+  async rewrites() {
+    return [{ source: "/islet", destination: "/islet/index.html" }];
+  },
   async redirects() {
     return [
       { source: "/home", destination: "/", permanent: true },
