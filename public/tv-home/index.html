@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV Home: a calmer home screen for Samsung Smart TVs</title>
+<meta name="description" content="TV Home replaces the Samsung Smart TV home screen with a flip clock, live weather, an ambient display, a genre dial for tonight's pick and a phone remote. Free and open source.">
+<meta property="og:title" content="TV Home: a calmer home screen for Samsung Smart TVs">
+<meta property="og:description" content="A flip clock, an ambient display, a genre dial for tonight's pick and a phone remote. Free and open source.">
+<meta property="og:image" content="https://tanmoydas.runs-on.dev/tv-home/images/home.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<script>
+  try { var t = localStorage.getItem('theme'); } catch (e) {}
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='17' rx='4' fill='%23f7931a'/%3E%3Crect x='11' y='25' width='10' height='2.5' rx='1.25' fill='%23f7931a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000; --s1: #181818; --s2: #1F1F1F; --s3: #272727; --line: #313131;
+    --text: #FFFFFF; --muted: #9B9B9B; --accent: #F7931A;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --hover: #E6E6E6; --dim: rgba(255, 255, 255, 0.28); --glass: rgba(24, 24, 24, 0.72); --glassLine: rgba(255, 255, 255, 0.08);
+    --veil: rgba(0, 0, 0, 0.92); --heroFrom: #FFFFFF; --heroTo: #9B9B9B; --kicker: #F7931A;
+    color-scheme: dark;
+  }
+  [data-theme="light"] {
+    --bg: #FFFFFF; --s1: #F5F5F5; --s2: #EEEEEE; --s3: #E5E5E5; --line: #DCDCDC;
+    --text: #000000; --muted: #666666;
+    --hover: #2B2B2B; --dim: rgba(0, 0, 0, 0.22); --glass: rgba(255, 255, 255, 0.72); --glassLine: rgba(0, 0, 0, 0.08);
+    --veil: rgba(255, 255, 255, 0.92); --heroFrom: #000000; --heroTo: #666666; --kicker: #B35F00;
+    color-scheme: light;
+  }
+  body, nav.bar, .tv, .shot, .phone, .steps li, .keycard, .cmd, .note { transition: background-color 300ms var(--ease), border-color 300ms var(--ease), color 300ms var(--ease); }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body { background: var(--bg); color: var(--text); font-family: Geist, system-ui, sans-serif; font-size: 16px; line-height: 24px; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  /* Text styles */
+  .heading-1 { font-size: 60px; line-height: 60px; font-weight: 600; letter-spacing: -0.02em; }
+  .heading-2 { font-size: 48px; line-height: 48px; font-weight: 600; letter-spacing: -0.02em; }
+  .heading-3 { font-size: 36px; line-height: 40px; font-weight: 600; letter-spacing: -0.01em; }
+  .heading-5 { font-size: 24px; line-height: 32px; font-weight: 600; }
+  .title-2 { font-size: 18px; line-height: 28px; font-weight: 500; }
+  .title-3 { font-size: 16px; line-height: 24px; font-weight: 500; }
+  .body-3 { font-size: 16px; line-height: 24px; font-weight: 400; }
+  .body-6 { font-size: 14px; line-height: 20px; font-weight: 400; }
+  .button-md { font-size: 16px; line-height: 24px; font-weight: 600; }
+  .button-sm { font-size: 14px; line-height: 20px; font-weight: 600; }
+  .caption-3 { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .caption-5 { font-size: 12px; line-height: 16px; font-weight: 400; }
+  .muted { color: var(--muted); }
+
+  .skip { position: absolute; left: 16px; top: -64px; z-index: 20; padding: 8px 12px; border-radius: 8px; background: var(--text); color: var(--bg); text-decoration: none; }
+  .skip:focus { top: 16px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; text-decoration: none; border: 1px solid transparent;
+    transition: transform 300ms var(--ease), background-color 300ms var(--ease), opacity 300ms var(--ease); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(1px) scale(0.98); }
+  .btn-primary { background: var(--text); color: var(--bg); }
+  .btn-primary:hover { background: var(--hover); }
+  .btn-ghost { color: var(--text); border-color: var(--line); }
+  .btn-ghost:hover { background: var(--s2); }
+  .btn svg { width: 16px; height: 16px; }
+
+  /* Navigation */
+  nav.bar { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; align-items: center; gap: 8px; padding: 8px;
+    border-radius: 16px; background: var(--glass); border: 1px solid var(--glassLine); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  nav.bar a, nav.bar .btn { white-space: nowrap; }
+  nav.bar .brand { display: flex; align-items: center; gap: 8px; padding: 0 12px 0 8px; text-decoration: none; }
+  nav.bar .brand svg { width: 24px; height: 24px; }
+  nav.bar .links { display: flex; gap: 4px; }
+  nav.bar .links a { padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--muted); transition: color 300ms var(--ease), background-color 300ms var(--ease); }
+  nav.bar .links a:hover, nav.bar .links a[aria-current="true"] { color: var(--text); background: var(--s3); }
+  .theme { width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer;
+    transition: color 300ms var(--ease), background-color 300ms var(--ease), transform 300ms var(--ease); }
+  .theme:hover { color: var(--text); background: var(--s3); }
+  .theme:active { transform: scale(0.98); }
+  .theme svg { width: 20px; height: 20px; }
+  .theme .moon, [data-theme="light"] .theme .sun { display: none; }
+  [data-theme="light"] .theme .moon { display: block; }
+  nav.bar .menu { display: none; width: 40px; height: 40px; border: 0; border-radius: 8px; background: transparent; color: var(--text); cursor: pointer; position: relative; }
+  nav.bar .menu i { position: absolute; left: 12px; width: 16px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 500ms var(--ease); }
+  nav.bar .menu i:first-child { top: 15px; } nav.bar .menu i:last-child { top: 23px; }
+  nav.bar[data-open] .menu i:first-child { transform: translateY(4px) rotate(45deg); }
+  nav.bar[data-open] .menu i:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .sheet { display: none; }
+
+  main { overflow: hidden; }
+  .wrap { width: min(1200px, 100% - 48px); margin: 0 auto; }
+
+  /* Hero */
+  .hero { padding: 160px 0 96px; text-align: center; }
+  .hero .eyebrow { display: inline-block; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-bottom: 24px; }
+  .hero h1 { max-width: 680px; margin: 0 auto; background: linear-gradient(90deg, var(--heroFrom), var(--heroTo)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .sub { max-width: 680px; margin: 24px auto 0; }
+  .hero .ctas { display: flex; gap: 12px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+  .hero .proof { margin-top: 16px; }
+  .tv { margin: 64px auto 0; max-width: 1120px; padding: 12px; border-radius: 24px; background: var(--s1); border: 1px solid var(--line); }
+  .tv img { border-radius: 12px; }
+  .tv + .stand { width: 160px; height: 8px; margin: 0 auto; border-radius: 0 0 8px 8px; background: var(--s3); }
+
+  /* Tagline reveal */
+  .tagline { padding: 96px 0; }
+  .tagline p { max-width: 900px; margin: 0 auto; text-align: center; }
+  .tagline .w { color: var(--dim); transition: color 600ms var(--ease); }
+  .tagline .w.on { color: var(--text); }
+
+  /* Feature sections */
+  .feature { padding: 96px 0; border-top: 1px solid var(--s2); }
+  .feature .head { max-width: 680px; }
+  .feature .head .caption-3 { color: var(--kicker); margin-bottom: 16px; display: block; }
+  .feature .head p { margin-top: 16px; }
+  .feature .shot { margin-top: 48px; padding: 8px; border-radius: 24px; background: var(--s1); border: 1px solid var(--line); }
+  .feature .shot img { border-radius: 16px; }
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; padding: 0; list-style: none; }
+  .points b { display: block; margin-bottom: 8px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .phone { width: 320px; margin: 0 auto; padding: 12px; border-radius: 48px; background: var(--s1); border: 1px solid var(--line); }
+  .phone img { border-radius: 36px; }
+  .keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; padding: 0; list-style: none; }
+  .keys li { display: flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: var(--s2); }
+  .keys i { width: 12px; height: 12px; border-radius: 50%; }
+
+  /* Install */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; padding: 0; list-style: none; counter-reset: step; }
+  .steps li { padding: 24px; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); counter-increment: step; }
+  .steps li::before { content: counter(step); display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 16px; border-radius: 8px; background: var(--s3); font-weight: 600; }
+  .steps h3 { margin-bottom: 8px; }
+  .note { margin-top: 24px; padding: 16px 24px; border-radius: 16px; border: 1px solid var(--line); }
+  code { font-family: ui-monospace, monospace; font-size: 14px; padding: 2px 4px; border-radius: 4px; background: var(--s3); }
+
+  .keygrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .keycard { display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); }
+  .keycard code { align-self: flex-start; margin-top: auto; }
+  .keycard a, .head a, .note a { color: var(--text); }
+  .cmd { margin-top: 24px; padding: 16px 24px; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); overflow-x: auto; }
+  .cmd code { padding: 0; background: none; line-height: 24px; }
+
+  /* FAQ */
+  .faq { margin-top: 48px; border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; justify-content: space-between; gap: 24px; padding: 24px 0; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--muted); font-size: 24px; line-height: 24px; transition: transform 300ms var(--ease); }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { padding: 0 0 24px; max-width: 680px; }
+
+  .final { padding: 96px 0; text-align: center; border-top: 1px solid var(--s2); }
+  .final h2 { max-width: 680px; margin: 0 auto; }
+  .final .ctas { display: flex; gap: 12px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+  footer { padding: 48px 0; border-top: 1px solid var(--s2); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .heading-1 { font-size: 48px; line-height: 48px; }
+    .heading-2 { font-size: 36px; line-height: 40px; }
+    .heading-3 { font-size: 30px; line-height: 36px; }
+    .points, .steps, .keygrid { grid-template-columns: 1fr; }
+    .split { grid-template-columns: 1fr; gap: 48px; }
+    nav.bar { left: 16px; right: 16px; transform: none; justify-content: space-between; }
+    nav.bar .links, nav.bar > .btn { display: none; }
+    nav.bar .theme { margin-left: auto; }
+    nav.bar .menu { display: block; }
+    .sheet { display: block; position: fixed; inset: 0; z-index: 9; padding: 96px 24px 24px; background: var(--veil); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      opacity: 0; visibility: hidden; transition: opacity 500ms var(--ease), visibility 500ms; }
+    .sheet[data-open] { opacity: 1; visibility: visible; }
+    .sheet a { display: block; padding: 12px 0; text-decoration: none; opacity: 0; transform: translateY(24px); transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
+    .sheet[data-open] a { opacity: 1; transform: none; }
+    .sheet .btn { display: inline-flex; margin-top: 24px; padding: 8px 12px; }
+    .hero { padding-top: 128px; }
+  }
+  @media (max-width: 480px) {
+    .heading-1 { font-size: 36px; line-height: 40px; }
+    .tv { padding: 6px; border-radius: 16px; } .tv img { border-radius: 10px; }
+    .phone { width: 260px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal, .reveal.in { transform: none; transition: opacity 300ms linear; }
+    .tagline .w { color: var(--text); transition: none; }
+    .btn:hover, .btn:active { transform: none; }
+    .sheet a { transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip button-sm" href="#main">Skip to content</a>
+
+<nav class="bar" aria-label="Main">
+  <a class="brand title-3" href="#top" aria-label="TV Home, back to top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="17" rx="4" fill="#F7931A"/><rect x="11" y="25" width="10" height="2.5" rx="1.25" fill="#F7931A"/></svg>TV Home
+  </a>
+  <div class="links body-6">
+    <a href="#home">Home</a><a href="#ambient">Ambient</a><a href="#tonight">Tonight</a><a href="#remote">Remote</a><a href="#install">Install</a><a href="#keys">API keys</a><a href="#faq">FAQ</a>
+  </div>
+  <a class="btn btn-primary button-sm" href="https://github.com/Tan12d/tv-home">Get the code</a>
+  <button class="theme" type="button" aria-label="Switch to light theme">
+    <svg class="sun" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M120 40V16a8 8 0 0 1 16 0v24a8 8 0 0 1-16 0Zm72 88a64 64 0 1 1-64-64 64.1 64.1 0 0 1 64 64Zm-16 0a48 48 0 1 0-48 48 48 48 0 0 0 48-48ZM58.3 69.7a8 8 0 0 0 11.4-11.4l-16-16a8 8 0 0 0-11.4 11.4Zm0 116.6-16 16a8 8 0 0 0 11.4 11.4l16-16a8 8 0 0 0-11.4-11.4ZM192 72a8 8 0 0 0 5.7-2.3l16-16a8 8 0 0 0-11.4-11.4l-16 16A8 8 0 0 0 192 72Zm5.7 114.3a8 8 0 0 0-11.4 11.4l16 16a8 8 0 0 0 11.4-11.4ZM48 128a8 8 0 0 0-8-8H16a8 8 0 0 0 0 16h24a8 8 0 0 0 8-8Zm80 80a8 8 0 0 0-8 8v24a8 8 0 0 0 16 0v-24a8 8 0 0 0-8-8Zm112-88h-24a8 8 0 0 0 0 16h24a8 8 0 0 0 0-16Z"/></svg>
+    <svg class="moon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M233.5 137.8a8 8 0 0 0-8-2 88.1 88.1 0 0 1-105.3-105.3 8 8 0 0 0-10-10A104.8 104.8 0 0 0 57.2 57.2a104 104 0 0 0 145.7 145.7 104.8 104.8 0 0 0 36.6-55.1 8 8 0 0 0-6-10Zm-40.2 52.3A88 88 0 0 1 65.9 66.7a88.7 88.7 0 0 1 36.9-27.4 104.1 104.1 0 0 0 113.9 113.9 88.7 88.7 0 0 1-23.4 37Z"/></svg>
+  </button>
+  <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+</nav>
+<div class="sheet heading-5" id="sheet">
+  <a href="#home">Home</a><a href="#ambient">Ambient</a><a href="#tonight">Tonight</a><a href="#remote">Remote</a><a href="#install">Install</a><a href="#keys">API keys</a><a href="#faq">FAQ</a>
+  <a class="btn btn-primary button-md" href="https://github.com/Tan12d/tv-home">Get the code</a>
+</div>
+
+<main id="main">
+  <header class="hero wrap" id="top">
+    <span class="eyebrow caption-5">For Samsung Smart TVs running Tizen</span>
+    <h1 class="heading-1">Your TV home screen,<br>rebuilt around you.</h1>
+    <p class="sub title-2 muted">A flip clock, live weather, your music and every streaming app on one glass screen. Add an ambient display, a genre dial for tonight's pick and your phone as the remote.</p>
+    <div class="ctas">
+      <a class="btn btn-primary button-md" href="https://github.com/Tan12d/tv-home">
+        <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.3 75.7A59.7 59.7 0 0 0 202.9 28a8 8 0 0 0-6.9-4 59.8 59.8 0 0 0-48 24h-24.1a59.8 59.8 0 0 0-48-24 8 8 0 0 0-6.9 4 59.7 59.7 0 0 0-5.4 47.7A58.1 58.1 0 0 0 56 104v8a56.1 56.1 0 0 0 48.4 55.5A39.8 39.8 0 0 0 96 192v8H72a24 24 0 0 1-24-24 40 40 0 0 0-40-40 8 8 0 0 0 0 16 24 24 0 0 1 24 24 40 40 0 0 0 40 40h24v16a8 8 0 0 0 16 0v-40a24 24 0 0 1 48 0v40a8 8 0 0 0 16 0v-40a39.8 39.8 0 0 0-8.4-24.5A56.1 56.1 0 0 0 216 112v-8a58.1 58.1 0 0 0-7.7-28.3Z"/></svg>
+        Get the code on GitHub</a>
+      <a class="btn btn-ghost button-md" href="#home">Take the tour</a>
+    </div>
+    <p class="proof caption-5 muted">Free and open source · Plain HTML, CSS and JavaScript · No ads, no tracking</p>
+    <div class="tv"><img src="/tv-home/images/home.jpg" width="1920" height="1080" alt="The TV Home screen: an orange flip clock, daylight and weather cards, the hourly forecast, a vinyl music player, a Formula 1 weekend card and a dock of streaming apps over a blurred city background"></div>
+    <div class="stand"></div>
+  </header>
+
+  <section class="tagline wrap" aria-label="What TV Home is for">
+    <p class="heading-2" id="tagline">Everything you turn the TV on for, on one calm screen. And nothing you didn't ask for.</p>
+  </section>
+
+  <section class="feature wrap reveal" id="home" aria-labelledby="homeH">
+    <div class="head">
+      <span class="caption-3">Home</span>
+      <h2 class="heading-3" id="homeH">The first thing you see,<br>worth looking at.</h2>
+      <p class="body-3 muted">A flip clock that turns each minute, the weather where you live and every app one press away. Glass cards sit over a moving background or your own photos.</p>
+    </div>
+    <ul class="points">
+      <li><b class="title-3">Weather that's actually useful</b><span class="body-6 muted">Hourly forecast, air quality, wind, rain in the next three hours, and sunrise to sunset as a single arc.</span></li>
+      <li><b class="title-3">Race weekends and festivals</b><span class="body-6 muted">A Formula 1 card counts down to each session on race weekends. Festival days get their own greeting.</span></li>
+      <li><b class="title-3">Four profiles</b><span class="body-6 muted">Each person keeps their own recent apps. Continue where you left off with one press.</span></li>
+    </ul>
+  </section>
+
+  <section class="feature wrap reveal" id="ambient" aria-labelledby="ambientH">
+    <div class="head">
+      <span class="caption-3">Ambient</span>
+      <h2 class="heading-3" id="ambientH">When the TV is on<br>but nobody's watching.</h2>
+      <p class="body-3 muted">Press Yellow and the screen becomes a dashboard for the room: a turntable playing your music, the day's plan, a focus timer and a world clock lit by the sun's real position.</p>
+    </div>
+    <div class="shot"><img src="/tv-home/images/ambient.jpg" width="1920" height="1080" loading="lazy" alt="The Ambient screen: a clock, weather and sunrise cards on top; a silver turntable, a system monitor and an upcoming list in the middle; a Pomodoro timer, quick apps and a world map clock at the bottom, over a pink and blue swirl"></div>
+    <ul class="points">
+      <li><b class="title-3">A 25 minute focus timer</b><span class="body-6 muted">Start it with one click. It chimes and reads the alert aloud when time is up.</span></li>
+      <li><b class="title-3">Day and night on the map</b><span class="body-6 muted">The world map lights up wherever the sun is up right now, next to your local time and UTC.</span></li>
+      <li><b class="title-3">StandBy for the night</b><span class="body-6 muted">Press Green for a large clock on black, with several faces to cycle through.</span></li>
+    </ul>
+  </section>
+
+  <section class="feature wrap reveal" id="tonight" aria-labelledby="tonightH">
+    <div class="head">
+      <span class="caption-3">Tonight</span>
+      <h2 class="heading-3" id="tonightH">Turn the dial.<br>Get something to watch.</h2>
+      <p class="body-3 muted">Spin a genre dial styled like an old film poster. Each turn brings one pick, six series and six films, with a button that opens the app it streams on.</p>
+    </div>
+    <div class="shot"><img src="/tv-home/images/tonight.jpg" width="1920" height="1080" loading="lazy" alt="The Tonight screen in a retro poster style: a red genre dial on the left, a featured series with a Play on Hotstar button in the middle, and rows of series and film posters below"></div>
+  </section>
+
+  <section class="feature wrap reveal" aria-labelledby="aiH">
+    <div class="head">
+      <span class="caption-3">Jarvis</span>
+      <h2 class="heading-3" id="aiH">Ask the TV.<br>It does the rest.</h2>
+      <p class="body-3 muted">Press Blue and ask Jarvis in your own words. It opens apps, plays music, sets timers and reminders, changes the volume, switches profiles and answers questions out loud. Jarvis needs your own <a href="#keys">Anthropic API key</a>.</p>
+    </div>
+    <div class="shot"><img src="/tv-home/images/assistant.jpg" width="1920" height="1080" loading="lazy" alt="The assistant panel over the home screen with the suggestions What should I watch tonight, Will it rain tomorrow, Play some music, Turn on Ambient and Latest cricket score"></div>
+    <ul class="keys body-6" aria-label="Remote shortcuts">
+      <li><i style="background:#E5484D"></i>Red opens Control Center</li>
+      <li><i style="background:#30A46C"></i>Green starts StandBy</li>
+      <li><i style="background:#FFC53D"></i>Yellow starts Ambient</li>
+      <li><i style="background:#3E63DD"></i>Blue asks Jarvis</li>
+      <li>CH + and − change the wallpaper</li>
+    </ul>
+  </section>
+
+  <section class="feature wrap reveal" id="remote" aria-labelledby="remoteH">
+    <div class="split">
+      <div class="head">
+        <span class="caption-3">Phone remote</span>
+        <h2 class="heading-3" id="remoteH">Scan once.<br>Your phone is the remote.</h2>
+        <p class="body-3 muted">Point your phone camera at the code on the TV. No app to install. You get a touch remote, music controls, Jarvis with voice or typing, and notes that appear on the TV.</p>
+        <ul class="points" style="grid-template-columns:1fr;gap:24px">
+          <li><b class="title-3">Works anywhere in the house</b><span class="body-6 muted">The phone and the TV talk through a small relay, so they don't need to be on the same Wi‑Fi.</span></li>
+          <li><b class="title-3">Leave a note on the TV</b><span class="body-6 muted">Type it on your phone and it shows on the Ambient screen.</span></li>
+        </ul>
+      </div>
+      <div class="phone"><img src="/tv-home/images/phone.jpg" width="780" height="1688" loading="lazy" alt="The phone remote: now playing at the top, a round direction pad with OK, buttons for Back, volume, mute, StandBy, Tonight and Ambient, and tabs for Remote, Music, Jarvis, Notes and Settings"></div>
+    </div>
+  </section>
+
+  <section class="feature wrap reveal" id="install" aria-labelledby="installH">
+    <div class="head">
+      <span class="caption-3">Install</span>
+      <h2 class="heading-3" id="installH">Three steps from your laptop.</h2>
+      <p class="body-3 muted">Samsung TVs only accept apps signed for that exact TV, so you build and sign it yourself. It takes about half an hour the first time.</p>
+    </div>
+    <ol class="steps">
+      <li><h3 class="title-2">Turn on Developer Mode</h3><p class="body-6 muted">On the TV, open Apps, type 12345 on the remote and enter your laptop's IP address. Restart the TV.</p></li>
+      <li><h3 class="title-2">Set up Tizen Studio</h3><p class="body-6 muted">Install Samsung's free Tizen Studio and create a Samsung certificate profile named <code>tvhome</code> in its Certificate Manager.</p></li>
+      <li><h3 class="title-2">Run the install script</h3><p class="body-6 muted">Clone the repo, put your TV's IP address in <code>install.ps1</code> and run it. It builds, signs, installs and opens TV Home.</p></li>
+    </ol>
+  </section>
+
+  <section class="feature wrap reveal" id="keys" aria-labelledby="keysH">
+    <div class="head">
+      <span class="caption-3">API keys</span>
+      <h2 class="heading-3" id="keysH">Jarvis and Tonight need<br>your own keys.</h2>
+      <p class="body-3 muted">No keys ship with the code. Jarvis and the Tonight picks run on small Supabase functions that call Claude and The Movie Database, so they only work once you add keys of your own. Home, Ambient, StandBy, music and the phone remote work without any.</p>
+    </div>
+    <div class="keygrid">
+      <div class="keycard"><b class="title-3">Anthropic API key</b><span class="body-6 muted">Powers Jarvis and the Tonight picks. Create one at <a href="https://console.anthropic.com">console.anthropic.com</a>. Usage is billed by Anthropic.</span><code>ANTHROPIC_API_KEY</code></div>
+      <div class="keycard"><b class="title-3">TMDB read access token</b><span class="body-6 muted">Gives Tonight its posters and titles. Free from your account settings at <a href="https://www.themoviedb.org/settings/api">themoviedb.org</a>.</span><code>TMDB_TOKEN</code></div>
+      <div class="keycard"><b class="title-3">A TV token you make up</b><span class="body-6 muted">Any long random text. Only your TV knows it, so strangers can't spend your API credit.</span><code>TV_TOKEN</code></div>
+    </div>
+    <ol class="steps">
+      <li><h3 class="title-2">Create a Supabase project</h3><p class="body-6 muted">A free project is enough. Install the Supabase CLI and link it to the project.</p></li>
+      <li><h3 class="title-2">Add the keys and deploy</h3><p class="body-6 muted">Store the keys as secrets, then deploy the two functions in <code>supabase/functions</code>.</p></li>
+      <li><h3 class="title-2">Point the TV at your project</h3><p class="body-6 muted">Put your TV token in <code>app/lib/secret.js</code> and your project address at the top of <code>app/main.js</code>, <code>app/lib/relay.js</code> and in <code>app/config.xml</code>.</p></li>
+    </ol>
+    <pre class="cmd"><code>supabase secrets set ANTHROPIC_API_KEY=your_key TMDB_TOKEN=your_token TV_TOKEN=your_tv_token
+supabase functions deploy tv-assistant
+supabase functions deploy tv-tonight</code></pre>
+    <pre class="cmd"><code>// app/lib/secret.js: never commit this file
+window.ASSISTANT_TOKEN = 'your_tv_token';</code></pre>
+    <p class="note body-6 muted">Keys live only in your Supabase secrets and in <code>secret.js</code> on your laptop. Both stay out of git, so pushing your copy never publishes them.</p>
+  </section>
+
+  <section class="feature wrap reveal" id="faq" aria-labelledby="faqH">
+    <div class="head">
+      <span class="caption-3">FAQ</span>
+      <h2 class="heading-3" id="faqH">Questions</h2>
+    </div>
+    <div class="faq">
+      <details><summary class="title-2">Which TVs does it work on?</summary><p class="body-3 muted">It's built for Samsung Smart TVs that run Tizen and has been tested on one Samsung TV at 1920 by 1080. Other Tizen models should work, but they haven't been tested.</p></details>
+      <details><summary class="title-2">Does it replace the Samsung home screen?</summary><p class="body-3 muted">It runs as an app you open from the TV. Your Samsung settings, apps and accounts stay exactly as they were.</p></details>
+      <details><summary class="title-2">Can I undo it?</summary><p class="body-3 muted">Yes. Uninstall it like any other app and the TV is back to how it was.</p></details>
+      <details><summary class="title-2">Why can't I just download a file?</summary><p class="body-3 muted">Samsung only installs apps signed with a certificate made for that TV. A file signed for one TV won't install on another, so each person builds their own copy.</p></details>
+      <details><summary class="title-2">Does Jarvis cost money?</summary><p class="body-3 muted">Jarvis and the Tonight picks use your own Anthropic API key, and Anthropic bills that key for each request. TMDB and Supabase have free tiers that cover one TV. Everything else is free.</p></details>
+      <details><summary class="title-2">Does it collect any data?</summary><p class="body-3 muted">No. There are no ads and no analytics. Weather and air quality come from Open‑Meteo, and settings stay on the TV. Questions you ask Jarvis go to Anthropic through your own Supabase function.</p></details>
+      <details><summary class="title-2">Do I need to know how to code?</summary><p class="body-3 muted">No, but you need to be comfortable installing Tizen Studio and running one script. The steps above cover it.</p></details>
+      <details><summary class="title-2">Can I add my own music and wallpapers?</summary><p class="body-3 muted">Yes. Drop MP3s into the music folder and images into the wallpapers folder before you run the install script.</p></details>
+    </div>
+  </section>
+
+  <section class="final wrap reveal" aria-labelledby="finalH">
+    <h2 class="heading-2" id="finalH">Give your TV<br>a better first screen.</h2>
+    <div class="ctas">
+      <a class="btn btn-primary button-md" href="https://github.com/Tan12d/tv-home">Get the code on GitHub</a>
+      <a class="btn btn-ghost button-md" href="#install">Read the install steps</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap body-6 muted">
+    <span>TV Home is a personal project. It isn't made by or affiliated with Samsung.</span>
+    <span><a href="https://github.com/Tan12d/tv-home">Source</a> · <a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+  // Theme switch, remembered on this device.
+  var themeBtn = document.querySelector('.theme'), metaColor = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    themeBtn.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    metaColor.content = t === 'light' ? '#FFFFFF' : '#000000';
+  }
+  applyTheme(document.documentElement.dataset.theme);
+  themeBtn.onclick = function () {
+    var t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    applyTheme(t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  };
+
+  // Mobile menu: links arrive one after another, 60ms apart, capped at 400ms.
+  var nav = document.querySelector('nav.bar'), sheet = document.getElementById('sheet'), menu = nav.querySelector('.menu');
+  [].forEach.call(sheet.querySelectorAll('a'), function (a, i) { a.style.transitionDelay = Math.min(i * 60, 400) + 'ms'; });
+  function setMenu(open) {
+    if (open) { nav.setAttribute('data-open', ''); sheet.setAttribute('data-open', ''); } else { nav.removeAttribute('data-open'); sheet.removeAttribute('data-open'); }
+    menu.setAttribute('aria-expanded', open); menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  menu.onclick = function () { setMenu(!sheet.hasAttribute('data-open')); };
+  sheet.onclick = function (e) { if (e.target.closest('a')) setMenu(false); };
+
+  // Sections rise into place once.
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  // Tagline: each word lights up as it crosses a line 40% up from the bottom of the screen.
+  var line = document.getElementById('tagline');
+  line.innerHTML = line.textContent.split(' ').map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ');
+  var wordIo = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); wordIo.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -40% 0px' });
+  line.querySelectorAll('.w').forEach(function (w) { wordIo.observe(w); });
+
+  // Mark the section in view in the nav.
+  var links = document.querySelectorAll('nav.bar .links a');
+  var navIo = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id); if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'true'); });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['home', 'ambient', 'tonight', 'remote', 'install', 'keys', 'faq'].forEach(function (id) { navIo.observe(document.getElementById(id)); });
+</script>
+</body>
+</html>
