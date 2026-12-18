@@ -503,7 +503,7 @@ function LoadingFallback() {
   return null;
 }
 
-/** Portfolio addition: if a texture can't load (offline, CDN down), hide the globe instead of crashing the page. */
+/** Portfolio addition: if WebGL or a texture fails (no GPU, offline, CDN down), hide the globe instead of crashing the page. */
 class SceneBoundary extends React.Component<{ children: React.ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {
@@ -568,6 +568,8 @@ export function Globe3D({
 
   return (
     <div ref={wrapRef} className={cn("relative h-[500px] w-full", className)}>
+      {/* Outside <Canvas> so it also catches "Error creating WebGL context" (no WebGL / blocklisted GPU), which crashed /about */}
+      <SceneBoundary>
       <Canvas
         frameloop={onScreen ? "always" : "never"}
         gl={{
@@ -586,17 +588,16 @@ export function Globe3D({
           background: mergedConfig.backgroundColor || "transparent",
         }}
       >
-        <SceneBoundary>
-          <Suspense fallback={<LoadingFallback />}>
-            <Scene
-              markers={markers}
-              config={mergedConfig}
-              onMarkerClick={onMarkerClick}
-              onMarkerHover={onMarkerHover}
-            />
-          </Suspense>
-        </SceneBoundary>
+        <Suspense fallback={<LoadingFallback />}>
+          <Scene
+            markers={markers}
+            config={mergedConfig}
+            onMarkerClick={onMarkerClick}
+            onMarkerHover={onMarkerHover}
+          />
+        </Suspense>
       </Canvas>
+      </SceneBoundary>
     </div>
   );
 }

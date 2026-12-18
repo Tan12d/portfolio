@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { SITE_URL, qrMatrix } from "@/lib/qr";
+import { SITE_URL, qrMatrix, qrPng } from "@/lib/qr";
 import { sfx } from "@/lib/sound";
 
 /**
@@ -33,13 +33,21 @@ export default function BloomQR({ className = "" }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const toggleRef = useRef<() => void>(() => {});
   const [mode, setMode] = useState<Mode>("flower");
+  const [noGL, setNoGL] = useState<string | null>(null); // plain QR image when WebGL is unavailable
 
   useEffect(() => {
     const el = wrap.current!;
     const canvas = canvasRef.current!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    } catch {
+      // WebGL off, blocklisted GPU or too many live contexts: "Error creating WebGL context" used to crash the page
+      setNoGL(qrPng(SITE_URL));
+      return undefined;
+    }
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
@@ -247,6 +255,16 @@ export default function BloomQR({ className = "" }: { className?: string }) {
       renderer.dispose();
     };
   }, []);
+
+  if (noGL) {
+    return (
+      <div className={`relative grid place-items-center ${className}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- a data: URL, nothing for next/image to optimise */}
+        <img src={noGL} alt={`QR code for ${SITE_URL}`} className="w-3/5 max-w-64 rounded-2xl" />
+        <p className="caption-4 absolute bottom-3 left-0 right-0 text-center text-muted">Scan me</p>
+      </div>
+    );
+  }
 
   return (
     <div ref={wrap} className={`relative ${className}`}>
