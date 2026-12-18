@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import StickerPeel from "@/components/ui/sticker-peel";
 import uses from "@/data/uses.json";
+import WebGLBoundary from "@/components/WebGLBoundary";
 
 type Item = (typeof uses)[number];
 type Box = { w: number; h: number };
@@ -36,7 +37,10 @@ function Sticker({ it, tilt, box }: { it: Item; tilt: number; box: Box }) {
   return (
     <div ref={ref} role="img" aria-label={`${it.company ? `${it.company} ` : ""}${it.item} sticker`} className="us-stage" style={{ height: h + 2 * PAD }}>
       {near ? (
-        <StickerPeel imageSrc={it.src} width={w} rotate={tilt} peelDirection={tilt * 4} finish="gloss" />
+        // eslint-disable-next-line @next/next/no-img-element
+        <WebGLBoundary fallback={<img src={it.src} alt="" width={w} height={h} className="us-still" style={{ rotate: `${tilt}deg` }} />}>
+          <StickerPeel imageSrc={it.src} width={w} rotate={tilt} peelDirection={tilt * 4} finish="gloss" />
+        </WebGLBoundary>
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={it.src} alt="" width={w} height={h} loading="lazy" className="us-still" style={{ rotate: `${tilt}deg` }} />

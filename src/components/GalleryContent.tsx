@@ -9,6 +9,7 @@ import { DirectionAwareHover } from "@/components/ui/direction-aware-hover";
 import { PixelatedImageTrail } from "@/components/ui/pixelated-image-trail";
 import { HeroParallax } from "@/components/ui/hero-parallax";
 import MountWhenVisible from "@/components/MountWhenVisible";
+import WebGLBoundary from "@/components/WebGLBoundary";
 
 // WebGL (ogl) and scroll-driven pieces render only in the browser.
 const ScrollExpand = dynamic(() => import("@/components/ScrollExpand"), { ssr: false, loading: () => <div className="skeleton h-[60vh] w-full" /> });
@@ -96,7 +97,7 @@ export default function GalleryContent() {
       <section>
         <SectionTitle title="Morphing between pieces" hint="Each slide melts into the next on the GPU. Use the arrows or wait." />
         <div className="reveal aspect-[16/10] w-full overflow-hidden rounded-2xl border border-line">
-          <MountWhenVisible className="h-full w-full"><MorphSlider items={gallery.slice(0, 6).map((a) => ({ image: a.src, caption: a.title }))} transition="melt" autoplay showCaptions showControls showIndicators className="h-full w-full" /></MountWhenVisible>
+          <MountWhenVisible className="h-full w-full"><WebGLBoundary><MorphSlider items={gallery.slice(0, 6).map((a) => ({ image: a.src, caption: a.title }))} transition="melt" autoplay showCaptions showControls showIndicators className="h-full w-full" /></WebGLBoundary></MountWhenVisible>
         </div>
       </section>
 
@@ -105,7 +106,7 @@ export default function GalleryContent() {
         <div>
           <SectionTitle title="Make waves" hint="Move across the image to ripple it." />
           <div className="reveal aspect-[4/5] w-full overflow-hidden rounded-2xl border border-line">
-            <MountWhenVisible className="h-full w-full"><RippleDistortion src={by("interference").src} className="h-full w-full" /></MountWhenVisible>
+            <MountWhenVisible className="h-full w-full"><WebGLBoundary><RippleDistortion src={by("interference").src} className="h-full w-full" /></WebGLBoundary></MountWhenVisible>
           </div>
         </div>
         <div>
@@ -119,14 +120,14 @@ export default function GalleryContent() {
       {/* Vengeance UI: Scroll Dissolve Reveal (finally has images to work with) */}
       <section>
         <SectionTitle title="Dissolve" hint="Keep scrolling: one piece burns away to reveal the next." />
-        <ScrollDissolveReveal imageFront={by("mountains").src} imageBack={by("aurora").src} containerClassName="h-[250vh]" />
+        <WebGLBoundary><ScrollDissolveReveal imageFront={by("mountains").src} imageBack={by("aurora").src} containerClassName="h-[250vh]" /></WebGLBoundary>
       </section>
 
       {/* React Bits: Fluid Glass */}
       <section>
         <SectionTitle title="Look closer" hint="A glass lens follows your cursor. Click to change its shape." />
         <div className="reveal h-[32rem] overflow-hidden rounded-2xl border border-line">
-          <FluidGlass src={by("halftone").src} text="Look closer." shape="lens" morphOnClick className="h-full w-full" />
+          <WebGLBoundary><FluidGlass src={by("halftone").src} text="Look closer." shape="lens" morphOnClick className="h-full w-full" /></WebGLBoundary>
         </div>
       </section>
 

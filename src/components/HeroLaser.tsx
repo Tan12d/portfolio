@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef } from "react";
 import { useTheme } from "next-themes";
 import LaserFlow from "@/components/ui/laser-flow";
 import { useAccentRgb } from "@/hooks/useAccentRgb";
+import WebGLBoundary from "@/components/WebGLBoundary";
 
 /**
  * React Bits Laser Flow behind the home hero: a beam in the accent colour that drops onto the
@@ -19,7 +20,7 @@ export default function HeroLaser() {
   }, []);
   return (
     <div aria-hidden className="pointer-events-none absolute -top-40 bottom-0 left-1/2 -z-10 hidden w-screen -translate-x-1/2 lg:block">
-      <LaserFlow surfaceRef={card} beamPosition={0.72} color={accent} theme={resolvedTheme === "light" ? "light" : "dark"} intensity={1.4} fog={0.15} mouseInteraction={false} />
+      <WebGLBoundary><LaserFlow surfaceRef={card} beamPosition={0.72} color={accent} theme={resolvedTheme === "light" ? "light" : "dark"} intensity={1.4} fog={0.15} mouseInteraction={false} /></WebGLBoundary>
     </div>
   );
 }

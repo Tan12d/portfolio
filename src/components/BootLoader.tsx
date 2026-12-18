@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { getSoundState, setAllSound, sfx, subscribeSound } from "@/lib/sound";
+import WebGLBoundary from "@/components/WebGLBoundary";
 
 gsap.registerPlugin(useGSAP);
 
@@ -265,7 +266,7 @@ function StartGate({ onStart, leaving, onGone }: { onStart: () => void; leaving:
       onClick={onStart}
     >
       <div className="sg-key" aria-hidden>
-        <GlassKey legend="start" font={{ fontFamily: "Syne", fontWeight: 800, fontSize: "34px", letterSpacing: "-0.02em" }} />
+        <WebGLBoundary><GlassKey legend="start" font={{ fontFamily: "Syne", fontWeight: 800, fontSize: "34px", letterSpacing: "-0.02em" }} /></WebGLBoundary>
       </div>
       <p className="sg-hint">Press the key to start</p>
     </div>
