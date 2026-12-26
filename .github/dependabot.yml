@@ -5,6 +5,13 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # @google/model-viewer peers three@^0.183 (still true in 4.4.0); a newer three breaks `npm install`.
+    # Lift these once model-viewer accepts the new version (`npm view @google/model-viewer peerDependencies`).
+    ignore:
+      - dependency-name: three
+        versions: [">=0.184.0"]
+      - dependency-name: "@types/three"
+        versions: [">=0.184.0"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
